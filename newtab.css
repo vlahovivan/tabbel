@@ -1,0 +1,47 @@
+body { margin: 0; }
+p, h1 { margin: 0; }
+[hidden] { display: none !important; }
+
+main {
+  --bg: #FFFFFF; --ink: #1A1A1A; --mark-bg: #1A1A1A; --mark-ink: #FFFFFF;
+  min-height: 100vh; box-sizing: border-box; padding: clamp(24px, 4.4vw, 64px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  font-family: 'Sofia Sans', sans-serif; background: var(--bg); color: var(--ink);
+}
+main[data-gender="m"] { --bg: #0E5A4A; --ink: #F2F7EE; }
+main[data-gender="f"] { --bg: #F4B223; --ink: #2A1A00; }
+main[data-gender="n"] { --bg: #9CC7EA; --ink: #0B2038; }
+/* A known word gives its colour to the highlight, and the page turns white. */
+main[data-stage="known"] { --mark-bg: var(--gender-bg, #1A1A1A); --mark-ink: var(--gender-ink, #FFFFFF); --bg: #FFFFFF; --ink: #1A1A1A; }
+main[data-stage="known"][data-gender="m"] { --gender-bg: #0E5A4A; --gender-ink: #F2F7EE; }
+main[data-stage="known"][data-gender="f"] { --gender-bg: #F4B223; --gender-ink: #2A1A00; }
+main[data-stage="known"][data-gender="n"] { --gender-bg: #9CC7EA; --gender-ink: #0B2038; }
+
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+.top a { flex: none; color: inherit; font-size: 20px; line-height: 34px; text-underline-offset: 6px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+#hook { font-size: 24px; line-height: 1.4; max-width: 34em; min-height: 34px; }
+.word { display: flex; flex-direction: column; gap: 12px; }
+h1 {
+  margin-left: -0.03em; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 800;
+  font-size: clamp(88px, 23vw, 400px); line-height: 1; letter-spacing: -0.015em; white-space: nowrap;
+}
+main[data-stage="known"] h1 { margin-left: 0; font-size: clamp(56px, 10vw, 180px); line-height: 1.1; white-space: normal; overflow-wrap: break-word; }
+h1 mark { background: var(--mark-bg); color: var(--mark-ink); padding: 0 0.12em; }
+.meaning { position: relative; }
+#meaning { font-size: clamp(28px, 3.4vw, 52px); line-height: 1.2; font-weight: 600; }
+#wait { position: absolute; left: 0; top: 50%; width: 116px; height: 4px; background: color-mix(in srgb, var(--ink) 35%, transparent); }
+#wait div { height: 4px; background: var(--ink); transform-origin: left; animation: wait var(--wait, 3s) linear both; }
+@keyframes wait { from { transform: scaleX(0); } }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.example { display: flex; flex-direction: column; gap: 4px; font-size: 24px; line-height: 1.4; }
+#sentence { font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 0 32px; margin-left: auto; }
+button { min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 20px; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+#listen { display: flex; align-items: center; justify-content: center; min-width: 48px; }
+button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* Help that is waiting keeps its space, so nothing jumps when it appears. */
+main.waiting :is(#hook, #meaning, #translation) { visibility: hidden; }
+main:not(.waiting) #wait { display: none; }

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Words so far</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<main style="min-height: 100vh; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; font-family: 'Sofia Sans', sans-serif; background: #FFFFFF; color: #1A1A1A">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 48px">
+<h1 style="margin: 0; font-size: 40px; line-height: 1.2; font-weight: 600">Words so far</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.4">The bigger the word, the better you know it. Click one to see it again.</p>
+</div>
+<div lang="el" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 800; line-height: 1.05">
+<sc-for list="{{ words }}" as="w" hint-placeholder-count="20">
+<button style="border: 0; margin: 0; padding: 0.06em 0.18em 0.1em; min-height: 44px; font: inherit; cursor: pointer; font-size: {{ w.size }}; background: {{ w.bg }}; color: {{ w.ink }}">{{ w.t }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 20px; line-height: 1.4">
+<div style="display: flex; align-items: center; gap: 12px"><div style="width: 22px; height: 22px; background: #0E5A4A"></div>ο, masculine</div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="width: 22px; height: 22px; background: #F4B223"></div>η, feminine</div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="width: 22px; height: 22px; background: #9CC7EA"></div>το, neuter</div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="width: 18px; height: 18px; border: 2px solid #1A1A1A"></div>everything else</div>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = { m: ['#0E5A4A', '#F2F7EE'], f: ['#F4B223', '#2A1A00'], n: ['#9CC7EA', '#0B2038'], v: ['#FFFFFF', '#1A1A1A'] };
+    const s = [0, 30, 44, 66, 96];
+    const words = [
+      ['θάλασσα','f',4],['νερό','n',4],['γράφω','v',3],['δρόμος','m',3],['φως','n',2],['τραπέζι','n',3],['ήλιος','m',4],['θέλω','v',4],['μέρα','f',3],
+      ['χειμώνας','m',1],['σπίτι','n',4],['ψωμί','n',2],['καρδιά','f',2],['φίλος','m',3],['εδώ','v',2],['νησί','n',3],['πόλη','f',4],['καράβι','n',1],['άνεμος','m',2],['βλέπω','v',3],['γάτα','f',3],['ουρανός','m',1],['βιβλίο','n',2],['σήμερα','v',4],['νύχτα','f',1],['παράθυρο','n',1],['καφές','m',4]
+    ].map(([t, g, k]) => ({ t, bg: c[g][0], ink: c[g][1], size: s[k] + 'px' }));
+    return { words };
+  }
+}
+</script>
+</body>
+</html>

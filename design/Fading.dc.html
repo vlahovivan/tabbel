@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help fades as a word sticks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<main style="min-height: 100vh; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; gap: 40px; font-family: 'Sofia Sans', sans-serif; background: #FFFFFF; color: #1A1A1A">
+<h1 style="margin: 0; font-size: 40px; line-height: 1.2; font-weight: 600">The same word, from first meeting to known</h1>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 32px">
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="flex: 1; min-height: 260px; box-sizing: border-box; padding: 28px 32px; background: #0E5A4A; color: #F2F7EE; display: flex; flex-direction: column; justify-content: center">
+<p lang="el" style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 800; font-size: 124px; line-height: 1">ο δρόμος</p>
+<p style="margin: 0; font-size: 26px; line-height: 1.4">o drómos</p>
+<p style="margin: 0; font-size: 26px; line-height: 1.4; font-weight: 600">the street</p>
+</div>
+<p style="margin: 0; font-size: 20px; line-height: 1.4"><b>New.</b> Word, sound and meaning together.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="flex: 1; min-height: 260px; box-sizing: border-box; padding: 28px 32px; background: #0E5A4A; color: #F2F7EE; display: flex; flex-direction: column; justify-content: center">
+<p lang="el" style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 800; font-size: 124px; line-height: 1">ο δρόμος</p>
+<p style="margin: 0; font-size: 26px; line-height: 1.4; font-weight: 600">the street</p>
+</div>
+<p style="margin: 0; font-size: 20px; line-height: 1.4"><b>Familiar.</b> The Latin spelling goes, so you read the Greek.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="flex: 1; min-height: 260px; box-sizing: border-box; padding: 28px 32px; background: #0E5A4A; color: #F2F7EE; display: flex; flex-direction: column; justify-content: center">
+<p lang="el" style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 800; font-size: 124px; line-height: 1">ο δρόμος</p>
+<div style="height: 36px; display: flex; align-items: center"><div role="img" aria-label="The meaning appears after three seconds" style="width: 116px; height: 4px; background: rgba(242,247,238,.35)"><div style="width: 62px; height: 4px; background: #F2F7EE"></div></div></div>
+</div>
+<p style="margin: 0; font-size: 20px; line-height: 1.4"><b>Settling.</b> The meaning waits three seconds, so you guess first.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="flex: 1; min-height: 260px; box-sizing: border-box; padding: 28px 32px; background: #FFFFFF; border: 2px solid #1A1A1A; display: flex; flex-direction: column; justify-content: center">
+<p lang="el" style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 800; font-size: 84px; line-height: 1.1">Ο <span style="background: #0E5A4A; color: #F2F7EE; padding: 0 10px">δρόμος</span> είναι άδειος.</p>
+</div>
+<p style="margin: 0; font-size: 20px; line-height: 1.4"><b>Known.</b> It becomes the anchor for a sentence with a new word in it.</p>
+</section>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

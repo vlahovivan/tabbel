@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Exported progress and packed extensions
+tabbel-*.json
+*.zip
+*.crx
+*.pem

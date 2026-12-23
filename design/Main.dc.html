@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colour is the gender</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+</style>
+</helmet>
+<main style="min-height: 100vh; box-sizing: border-box; padding: clamp(24px, 4.4vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; font-family: 'Sofia Sans', sans-serif; background: {{word.bg}}; color: {{word.ink}}">
+<p style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 34em; min-height: 34px">{{word.hook}}</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h1 lang="el" style="margin: 0 0 0 -0.03em; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 800; font-size: clamp(88px, 23vw, 400px); line-height: 1; letter-spacing: -0.015em">{{word.greek}}</h1>
+<p style="margin: 0; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.2; font-weight: 600">{{word.english}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 24px; line-height: 1.4">
+<p lang="el" style="margin: 0; font-weight: 600">{{word.sentence}}</p>
+<p style="margin: 0">{{word.meaning}}</p>
+</div>
+<div style="display: flex; gap: 32px">
+<button onClick="{{ next }}" style="min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 20px; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">I know this one</button>
+<button onClick="{{ next }}" style="min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 20px; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Next word</button>
+</div>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0 }; }
+  renderVals() {
+    const f = { bg: '#F4B223', ink: '#2A1A00' };
+    const m = { bg: '#0E5A4A', ink: '#F2F7EE' };
+    const n = { bg: '#9CC7EA', ink: '#0B2038' };
+    const v = { bg: '#FFFFFF', ink: '#1A1A1A' };
+    const words = [
+      { ...f, greek: 'η θάλασσα', english: 'the sea', hook: 'Thálassa. The word talas, a wave, comes from it.', sentence: 'Η θάλασσα είναι ήρεμη σήμερα.', meaning: 'The sea is calm today.' },
+      { ...m, greek: 'ο δρόμος', english: 'the street', hook: 'Drómos. You already say it in aerodrom and hipodrom.', sentence: 'Ο δρόμος είναι άδειος.', meaning: 'The street is empty.' },
+      { ...n, greek: 'το τραπέζι', english: 'the table', hook: 'Trapézi. The word trpeza is a relative.', sentence: 'Το τραπέζι είναι δίπλα στο παράθυρο.', meaning: 'The table is next to the window.' },
+      { ...v, greek: 'γράφω', english: 'I write', hook: 'Gráfo. You know it from grafika and autograf.', sentence: 'Γράφω ένα γράμμα.', meaning: 'I am writing a letter.' }
+    ];
+    return { word: words[this.state.i % words.length], next: () => this.setState({ i: this.state.i + 1 }) };
+  }
+}
+</script>
+</body>
+</html>

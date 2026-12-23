@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Setup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#0B2038}a:hover{color:#0E5A4A}
+a:focus-visible{outline:3px solid #0B2038;outline-offset:4px}
+</style>
+</helmet>
+<main style="min-height: 100vh; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; font-family: 'Sofia Sans', sans-serif; background: #9CC7EA; color: #0B2038">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 800; font-size: clamp(64px, 9vw, 136px); line-height: 0.98; letter-spacing: -0.01em">A Greek word in every new tab</h1>
+<p style="margin: 0; font-size: 26px; line-height: 1.4; max-width: 34em">No lessons and no streaks. Set it up once, then browse as usual.</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px">
+<li style="display: flex; flex-direction: column; gap: 16px">
+<div aria-hidden="true" style="height: 190px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><div style="background: #0B2038; color: #FFFFFF; font-size: 22px; font-weight: 600; padding: 14px 24px">Add to browser</div></div>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.25; font-weight: 600">1. Add the extension</h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.45">It works without an account. Your progress stays in this browser.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: 16px">
+<div aria-hidden="true" style="height: 190px; background: #FFFFFF; display: flex; flex-direction: column"><div style="background: #0B2038; height: 40px; display: flex; align-items: flex-end; gap: 14px; padding: 0 14px"><div style="width: 120px; height: 30px; background: #FFFFFF"></div><div style="color: #FFFFFF; font-size: 26px; line-height: 34px">+</div></div><div style="flex: 1; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600"><span style="border: 2px solid #0B2038; padding: 10px 20px">Ctrl + T</span></div></div>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.25; font-weight: 600">2. Open a new tab</h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.45">Your browser may ask if you meant to change this page. Choose to keep it.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: 16px">
+<div aria-hidden="true" lang="el" style="height: 190px; background: #F4B223; color: #2A1A00; display: flex; align-items: center; justify-content: center; font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 800; font-size: 96px; line-height: 1">η μέρα</div>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.25; font-weight: 600">3. Carry on</h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.45">Type an address as you always do. The word is there when you glance at it.</p>
+</li>
+</ol>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words so far</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="words.css">
+<script type="module" src="src/words.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Words so far</h1>
+    <p id="intro"></p>
+  </header>
+  <div id="words" lang="el"></div>
+  <div class="legend">
+    <div><span class="m"></span>ο, masculine</div>
+    <div><span class="f"></span>η, feminine</div>
+    <div><span class="n"></span>το, neuter</div>
+    <div><span></span>everything else</div>
+  </div>
+  <section class="settings">
+    <div>
+      <h2>Packs</h2>
+      <div id="packs"></div>
+      <p>Click a pack to look inside. Words you have met keep coming back when their pack is off.</p>
+    </div>
+    <div>
+      <h2>Backup</h2>
+      <p>Removing the extension deletes your progress. Importing adds to what is here.</p>
+      <div class="actions">
+        <button id="export" type="button">Export</button>
+        <button id="import" type="button">Import</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p id="status" role="status"></p>
+    </div>
+  </section>
+  <p class="credits">The voice is computer-generated with <a href="https://huggingface.co/myned-ai/pocket-tts-greek">Pocket TTS Greek</a> by myned-ai, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Word types and genders in some packs come from <a href="https://en.wiktionary.org/">English Wiktionary</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</main>
+</body>
+</html>
