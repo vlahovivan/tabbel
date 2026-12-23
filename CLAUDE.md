@@ -21,6 +21,7 @@ A browser extension that shows one Greek word on every new tab, for passive lear
 - `packs/`: word packs, all drafts that a Greek speaker still has to check
 - `audio/athina/`: a clip for each word and sentence
 - `tools/lists/`: hand-written lists that `tools/import-pack.js` turns into packs
+- `icon.png`: the original icon. `icons/` has the small versions with transparent corners that the extension uses
 - `design/`: the agreed design. These files need a design tool's runtime, so read them for exact colours, type and copy, and don't ship them
 - `.env`: secrets. Don't print, commit or ship it
 

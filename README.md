@@ -1,3 +1,5 @@
+<img src="icons/128.png" alt="" width="96">
+
 # Tabbel
 
 A browser extension that shows one Greek word on every new tab, so you pick up vocabulary while you browse. No lessons, no streaks and no account.
