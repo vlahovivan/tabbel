@@ -22,7 +22,7 @@ export const config = {
   sameViewWindow: 5 * MINUTE,
   skipFor: 5 * MINUTE, // how long "Next word" keeps a word away
   learningMaxStep: 2,
-  learningLimit: 10,
+  learningLimit: 40,
   firstKnownStep: 4,
   packDoneStep: 3,
   packDoneShare: 0.8,

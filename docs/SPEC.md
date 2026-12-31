@@ -50,7 +50,7 @@ Sort the log by time, then replay it for each word.
 
 Choosing the word for a new tab:
 1. The most overdue word.
-2. Otherwise a new word, if fewer than 10 words are at steps 0 to 2.
+2. Otherwise a new word, if fewer than 40 words are at steps 0 to 2.
 3. Otherwise the least recently seen word at steps 0 to 2.
 
 A word stays until it has been seen, so opening 10 tabs quickly shows the same word 10 times. Once seen, it is never on the next tab too if there is another choice. "Next word" keeps a word away for 5 minutes.

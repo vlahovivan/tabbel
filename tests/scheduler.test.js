@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { config } from '../src/config.js';
 import { chooseWord, packProgress, replay, stageOf } from '../src/scheduler.js';
 
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR;
@@ -76,10 +77,12 @@ test('the most overdue word comes first', () => {
   assert.equal(pick(log, [pack('a', 5)], 5 * HOUR), 'a1');
 });
 
-test('new words come until 10 are being learnt, then the least recently seen', () => {
-  const nine = Array.from({ length: 9 }, (_, i) => view(`a${i}`, i * MIN));
-  assert.equal(pick(nine, [pack('a', 20)], 10 * MIN), 'a9');
-  assert.equal(pick([...nine, view('a9', 9 * MIN)], [pack('a', 20)], 10 * MIN), 'a0');
+test('new words come until the limit is reached, then the least recently seen', () => {
+  const limit = config.learningLimit;
+  const packs = [pack('a', limit + 10)];
+  const almost = Array.from({ length: limit - 1 }, (_, i) => view(`a${i}`, i * MIN));
+  assert.equal(pick(almost, packs, limit * MIN), `a${limit - 1}`);
+  assert.equal(pick([...almost, view(`a${limit - 1}`, (limit - 1) * MIN)], packs, limit * MIN), 'a0');
 });
 
 test('a word stays until it has been seen', () => {
